@@ -434,12 +434,17 @@
         function buildImageInfo(rawId) {
             const rawText = String(rawId).trim();
             const numericValue = Number(rawText);
-            if (!Number.isNaN(numericValue) && numericValue >= 20001) {
+            const isMonsterId =
+                !Number.isNaN(numericValue) &&
+                (numericValue >= 20001 || (numericValue >= 11323 && numericValue <= 11348));
+
+            if (isMonsterId) {
                 return {
                     finalId: rawText,
                     imgUrl: `https://tinghan33704.github.io/tos-tools/src/img/monster/${rawText}.png`
                 };
             }
+
             const finalId = rawText.padStart(4, '0');
             return {
                 finalId,
